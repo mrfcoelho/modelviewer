@@ -1,5 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import { saveLocalProject } from "../services/project-data.js";
+import { createMarkerIcon } from "../services/leaflet-icons.js";
 
 const defaultCoordinates = [41.45330011034379, -8.28837129166596];
 
@@ -114,7 +115,9 @@ export async function renderSubmission(app, navigate, onSubmitted) {
     attribution: "&copy; OpenStreetMap contributors",
   }).addTo(picker);
   picker.setView(defaultCoordinates, 15);
-  let marker = L.marker(defaultCoordinates).addTo(picker);
+  let marker = L.marker(defaultCoordinates, {
+    icon: createMarkerIcon(L),
+  }).addTo(picker);
   picker.on("click", (event) => {
     latitudeInput.value = String(event.latlng.lat);
     longitudeInput.value = String(event.latlng.lng);

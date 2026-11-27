@@ -1,9 +1,7 @@
 import "leaflet/dist/leaflet.css";
 import { getModelUrl } from "../services/project-data.js";
 import { getIfcElementInfo } from "../services/ifc-properties.js";
-import markerIcon2xUrl from "leaflet/dist/images/marker-icon-2x.png";
-import markerIconUrl from "leaflet/dist/images/marker-icon.png";
-import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
+import { createMarkerIcon } from "../services/leaflet-icons.js";
 
 const arModes = ["webxr", "scene-viewer", "quick-look"];
 let leafletMap = null;
@@ -370,19 +368,6 @@ function appendProjectDetail(container, label, value) {
   const detail = document.createElement("p");
   detail.textContent = `${label}: ${value}`;
   container.append(detail);
-}
-
-function createMarkerIcon(L) {
-  return L.icon({
-    iconRetinaUrl: markerIcon2xUrl,
-    iconUrl: markerIconUrl,
-    shadowUrl: markerShadowUrl,
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    tooltipAnchor: [16, -28],
-    shadowSize: [41, 41],
-  });
 }
 
 function renderElementInfo(container, element) {
